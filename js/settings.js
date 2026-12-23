@@ -22,8 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const attDays = Object.keys(Store.getAttendance()).length;
         const marksCount = Object.keys(Store.getMarks()).length;
         storageStats.innerHTML = `
-            <strong>Current Stored Data:</strong>
-            ${studentsCount} student(s) • ${attDays} attendance day(s) • ${marksCount} graded record(s)
+            <strong>Stored Records:</strong>
+            <span class="tabular">${studentsCount} student(s) · ${attDays} attendance session(s) · ${marksCount} grade record(s)</span>
         `;
     }
 
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const renderList = (elId, subjects) => {
             const el = document.getElementById(elId);
             el.innerHTML = subjects.map(s =>
-                `<li><span class="badge badge-primary">${escapeHtml(s.code)}</span> ${escapeHtml(s.name)}</li>`
+                `<li><span class="badge badge-neutral mono">${escapeHtml(s.code)}</span> ${escapeHtml(s.name)}</li>`
             ).join('');
         };
         renderList('sem3List', getSubjectsForSemester('3'));
@@ -49,7 +49,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         Store.saveSettings(updated);
 
-        // Recalculate stored marks grades/SGPA when passing marks threshold changes
         const marksData = Store.getMarks();
         Object.keys(marksData).forEach(id => {
             marksData[id] = {
@@ -60,22 +59,22 @@ document.addEventListener('DOMContentLoaded', () => {
         Store.saveMarks(marksData);
 
         populateSettingsForm();
-        showToast('Settings saved successfully!', 'success');
+        showToast('Settings saved', 'success');
     });
 
     document.getElementById('resetSettingsBtn').addEventListener('click', () => {
         Store.saveSettings(DEFAULT_SETTINGS);
         populateSettingsForm();
-        showToast('Default CS settings restored', 'success');
+        showToast('Default policy restored', 'success');
     });
 
     document.getElementById('seedDemoBtn').addEventListener('click', () => {
-        if (!confirm('Load sample 2nd-year CS cohort data? This will overwrite current student, attendance, and marks records.')) {
+        if (!confirm('Reset to sample second-year CS cohort data? Existing records will be replaced.')) {
             return;
         }
         seedDemoData(true);
         updateStorageStats();
-        showToast('Sample 2nd-year CS data loaded!', 'success');
+        showToast('Sample cohort data loaded', 'success');
     });
 
     document.getElementById('exportBackupBtn').addEventListener('click', () => {
@@ -91,12 +90,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `smartsms_cs_backup_${new Date().toISOString().split('T')[0]}.json`;
+        a.download = `cse_portal_backup_${new Date().toISOString().split('T')[0]}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         window.URL.revokeObjectURL(url);
-        showToast('JSON backup exported!', 'success');
+        showToast('JSON backup exported', 'success');
     });
 
     document.getElementById('importBackupInput').addEventListener('change', (e) => {
@@ -118,9 +117,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 populateSettingsForm();
                 updateStorageStats();
-                showToast('Backup imported successfully!', 'success');
+                showToast('Backup imported', 'success');
             } catch {
-                showToast('Invalid JSON backup file.', 'error');
+                showToast('Invalid JSON backup file', 'error');
             } finally {
                 e.target.value = '';
             }
@@ -129,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.getElementById('clearAllDataBtn').addEventListener('click', () => {
-        if (!confirm('Clear ALL students, attendance, and marks records? This cannot be undone.')) {
+        if (!confirm('Clear all students, attendance, and grade records? This cannot be undone.')) {
             return;
         }
         Store.saveStudents([]);
@@ -137,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         Store.saveMarks({});
         localStorage.setItem(STORAGE_KEYS.INITIALIZED, 'true');
         updateStorageStats();
-        showToast('All student records cleared', 'warning');
+        showToast('All records cleared', 'warning');
     });
 
     populateSettingsForm();

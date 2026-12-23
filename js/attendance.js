@@ -16,12 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebarTerm = document.getElementById('sidebarTerm');
     if (sidebarTerm) sidebarTerm.textContent = settings.academicTerm;
     document.getElementById('thresholdHint').textContent =
-        `Track daily attendance and monitor the ${settings.attendanceThreshold}% CS department eligibility rule`;
+        `Daily roll call with ${settings.attendanceThreshold}% minimum eligibility tracking`;
 
     const today = new Date().toISOString().split('T')[0];
     attDate.value = today;
 
-    // Keeps full attendance state for the active date even when filtering/searching
     let draftDayMap = {};
 
     function loadDraftForDate(dateKey) {
@@ -45,7 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
         let absent = 0;
         let shortageCount = 0;
 
-        // Preview cumulative stats including current unsaved draft for the active date
         const previewAttendance = { ...attendanceData, [attDate.value]: { ...draftDayMap } };
 
         students.forEach(s => {
@@ -81,14 +79,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderTable() {
         tableBody.innerHTML = '';
         if (students.length === 0) {
-            tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No students found. Add students first.</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No students enrolled. Add students first.</td></tr>`;
             calculateStats();
             return;
         }
 
         const filtered = getFilteredStudents();
         if (filtered.length === 0) {
-            tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No matching students for current filters.</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center;">No students match the current filter.</td></tr>`;
             calculateStats();
             return;
         }
@@ -99,19 +97,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const isPresent = Boolean(draftDayMap[student.id]);
             const stats = getStudentAttendanceStats(student.id, previewAttendance);
             const cumBadge = stats.percent === null
-                ? `<span class="badge badge-primary">New</span>`
+                ? `<span class="badge badge-neutral">Unrecorded</span>`
                 : stats.percent < settings.attendanceThreshold
-                    ? `<span class="badge badge-danger">${stats.percent}% (${stats.attended}/${stats.totalDays}) • Shortage</span>`
-                    : `<span class="badge badge-success">${stats.percent}% (${stats.attended}/${stats.totalDays})</span>`;
+                    ? `<span class="badge badge-danger tabular">${stats.percent}% (${stats.attended}/${stats.totalDays}) · Shortage</span>`
+                    : `<span class="badge badge-success tabular">${stats.percent}% (${stats.attended}/${stats.totalDays})</span>`;
 
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td><strong>${escapeHtml(student.id)}</strong></td>
+                <td class="mono"><strong>${escapeHtml(student.id)}</strong></td>
                 <td>${escapeHtml(student.name)}</td>
-                <td>${escapeHtml(student.section || student.department)} • Sem ${escapeHtml(student.semester)}</td>
+                <td>${escapeHtml(student.section || student.department)} · Sem ${escapeHtml(student.semester)}</td>
                 <td>${cumBadge}</td>
                 <td>
-                    <input type="checkbox" class="custom-checkbox att-checkbox" data-id="${escapeHtml(student.id)}" ${isPresent ? 'checked' : ''}>
+                    <input type="checkbox" class="custom-checkbox att-checkbox" data-id="${escapeHtml(student.id)}" ${isPresent ? 'checked' : ''} aria-label="Mark ${escapeHtml(student.name)} present">
                 </td>
             `;
             tableBody.appendChild(tr);
@@ -134,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
             draftDayMap[id] = isPresent;
         });
         renderTable();
-        showToast(`Marked ${visibleIds.length} visible student(s) as ${isPresent ? 'present' : 'absent'}`);
+        showToast(`Marked ${visibleIds.length} student(s) ${isPresent ? 'present' : 'absent'}`);
     }
 
     document.getElementById('markAllBtn').addEventListener('click', () => setVisibleAttendance(true));
@@ -142,19 +140,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('saveAttBtn').addEventListener('click', () => {
         if (students.length === 0) {
-            showToast('No students to mark attendance for.', 'warning');
+            showToast('No students to record', 'warning');
             return;
         }
         const dateKey = attDate.value;
         if (!dateKey) {
-            showToast('Please select a valid date.', 'error');
+            showToast('Select a valid session date', 'error');
             return;
         }
 
         attendanceData[dateKey] = { ...draftDayMap };
         Store.saveAttendance(attendanceData);
         renderTable();
-        showToast(`Attendance saved for ${dateKey}!`, 'success');
+        showToast(`Attendance saved for ${dateKey}`, 'success');
     });
 
     attDate.addEventListener('change', () => {

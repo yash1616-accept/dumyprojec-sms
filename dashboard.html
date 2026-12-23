@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - SmartSMS (2nd Year CS)</title>
+    <title>Overview - CSE Student Portal</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -11,124 +11,146 @@
 <body>
 
     <div class="dashboard-container">
-        <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                🎓 <div><span>SmartSMS</span><span class="sidebar-subtitle">2nd Year CS Edition</span></div>
+                <div class="brand-mark">CS</div>
+                <div>
+                    <div class="brand-title">CSE Portal</div>
+                </div>
             </div>
             <ul class="sidebar-menu">
                 <li class="sidebar-item active">
-                    <a href="dashboard.html" class="sidebar-link">🏠 Dashboard</a>
+                    <a href="dashboard.html" class="sidebar-link">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                        Overview
+                    </a>
                 </li>
                 <li class="sidebar-item">
-                    <a href="students.html" class="sidebar-link">👨‍🎓 CS Students</a>
+                    <a href="students.html" class="sidebar-link">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Students
+                    </a>
                 </li>
                 <li class="sidebar-item">
-                    <a href="attendance.html" class="sidebar-link">📅 Attendance</a>
+                    <a href="attendance.html" class="sidebar-link">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Attendance
+                    </a>
                 </li>
                 <li class="sidebar-item">
-                    <a href="marks.html" class="sidebar-link">📊 Marks &amp; SGPA</a>
+                    <a href="marks.html" class="sidebar-link">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        Grades &amp; SGPA
+                    </a>
                 </li>
                 <li class="sidebar-item">
-                    <a href="settings.html" class="sidebar-link">⚙ Settings</a>
+                    <a href="settings.html" class="sidebar-link">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        Settings
+                    </a>
                 </li>
             </ul>
-            <div class="sidebar-footer" id="sidebarTerm">2nd Year CSE • Sem 3 &amp; 4</div>
+            
         </aside>
 
-        <!-- Main Content -->
         <main class="main-content">
-            <!-- Top Navbar -->
             <nav class="top-navbar">
                 <div class="nav-left">
-                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
                     <div class="search-bar">
-                        🔍 <input type="text" id="dashboardSearch" placeholder="Quick find CS student (name, ID, track)...">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="dashboardSearch" placeholder="Find student by name, roll no, or track...">
                         <div class="search-dropdown" id="searchDropdown"></div>
                     </div>
                 </div>
                 <div class="nav-right">
-                    <span class="welcome-msg">Welcome, <strong>CS Admin</strong></span>
-                    <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
-                    <a href="index.html" class="btn btn-outline logout-btn">Logout</a>
+                    <span class="user-pill">Signed in as <strong>Admin</strong></span>
+                    <button class="theme-toggle" aria-label="Toggle color theme"></button>
+                    <a href="index.html" class="btn btn-outline btn-sm logout-btn">Sign Out</a>
                 </div>
             </nav>
 
-            <!-- Content Area -->
             <div class="content-area">
                 <div class="page-header">
                     <div>
-                        <h2>Overview Dashboard</h2>
+                        <h2>Cohort Overview</h2>
                         <p class="page-subtitle" id="deptHeaderSub">Department of Computer Science &amp; Engineering</p>
                     </div>
                     <div class="toolbar-group">
-                        <a href="students.html" class="btn btn-outline">+ Add Student</a>
-                        <a href="attendance.html" class="btn btn-primary">Mark Today's Attendance</a>
+                        <a href="students.html" class="btn btn-outline">Add Student</a>
+                        <a href="attendance.html" class="btn btn-primary">Record Attendance</a>
                     </div>
                 </div>
 
-                <!-- Dashboard KPI Cards -->
                 <div class="cards-grid">
                     <div class="stat-card">
-                        <div class="stat-card-info">
-                            <div class="stat-card-title">Total CS Students</div>
+                        <div>
+                            <div class="stat-card-title">Enrolled Students</div>
                             <div class="stat-card-value" id="totalStudents">0</div>
-                            <div class="stat-card-sub" id="semBreakdown">Sem 3: 0 • Sem 4: 0</div>
+                            <div class="stat-card-sub" id="semBreakdown">Sem 3: 0 · Sem 4: 0</div>
                         </div>
-                        <div class="stat-card-icon icon-blue">👨‍🎓</div>
+                        <div class="stat-card-icon icon-blue">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                        </div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-card-info">
+                        <div>
                             <div class="stat-card-title">Present Today</div>
                             <div class="stat-card-value" id="presentToday">0</div>
-                            <div class="stat-card-sub" id="presentTodaySub">No attendance marked today</div>
+                            <div class="stat-card-sub" id="presentTodaySub">Not recorded yet</div>
                         </div>
-                        <div class="stat-card-icon icon-green">✅</div>
+                        <div class="stat-card-icon icon-green">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-card-info">
-                            <div class="stat-card-title">Average Score &amp; SGPA</div>
+                        <div>
+                            <div class="stat-card-title">Mean Score</div>
                             <div class="stat-card-value" id="avgMarks">0%</div>
-                            <div class="stat-card-sub" id="avgSgpaSub">Avg SGPA: 0.00 / 10</div>
+                            <div class="stat-card-sub" id="avgSgpaSub">Mean SGPA: 0.00 / 10</div>
                         </div>
-                        <div class="stat-card-icon icon-purple">📈</div>
+                        <div class="stat-card-icon icon-purple">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        </div>
                     </div>
-                    <a href="attendance.html" class="stat-card" style="text-decoration: none;">
-                        <div class="stat-card-info">
-                            <div class="stat-card-title">Attendance Alerts</div>
+                    <a href="attendance.html" class="stat-card">
+                        <div>
+                            <div class="stat-card-title">Attendance Shortage</div>
                             <div class="stat-card-value" id="shortageCount">0</div>
-                            <div class="stat-card-sub" id="thresholdSub">Below 75% eligibility rule</div>
+                            <div class="stat-card-sub" id="thresholdSub">Below 75% threshold</div>
                         </div>
-                        <div class="stat-card-icon icon-red">⚠️</div>
+                        <div class="stat-card-icon icon-red">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        </div>
                     </a>
                 </div>
 
-                <!-- Charts Area -->
                 <div class="charts-grid">
                     <div class="chart-card">
-                        <h3>Students by CS Track</h3>
+                        <h3>Distribution by Specialization Track</h3>
                         <div class="chart-container">
                             <canvas id="trackChart"></canvas>
                         </div>
                     </div>
                     <div class="chart-card">
-                        <h3>Overall Attendance Ratio</h3>
+                        <h3>Cumulative Attendance</h3>
                         <div class="chart-container">
                             <canvas id="attendanceChart"></canvas>
                         </div>
                     </div>
                     <div class="chart-card" style="grid-column: 1 / -1;">
-                        <h3>Average Marks Across Core CS Subjects</h3>
-                        <div class="chart-container" style="height: 290px;">
+                        <h3>Average Marks by Core Subject</h3>
+                        <div class="chart-container" style="height: 275px;">
                             <canvas id="marksChart"></canvas>
                         </div>
                     </div>
                 </div>
 
-                <!-- Insights Tables -->
                 <div class="charts-grid">
-                    <div class="chart-card">
-                        <h3>🏆 Top CS Performers (by SGPA)</h3>
+                    <div class="panel-card">
+                        <h3>Top Academic Standing</h3>
                         <div class="table-container">
                             <table class="data-table" id="topPerformersTable">
                                 <thead>
@@ -143,15 +165,15 @@
                             </table>
                         </div>
                     </div>
-                    <div class="chart-card">
-                        <h3>⚠️ Attendance Shortage Watchlist</h3>
+                    <div class="panel-card">
+                        <h3>Attendance Watchlist</h3>
                         <div class="table-container">
                             <table class="data-table" id="shortageTable">
                                 <thead>
                                     <tr>
                                         <th>Student</th>
-                                        <th>Classes</th>
-                                        <th>Attendance</th>
+                                        <th>Attended</th>
+                                        <th>Rate</th>
                                         <th>Status</th>
                                     </tr>
                                 </thead>
@@ -174,20 +196,18 @@
             const marksData = Store.getMarks();
             const settings = Store.getSettings();
 
-            document.getElementById('deptHeaderSub').textContent = `${settings.institutionName} • ${settings.academicTerm}`;
+            document.getElementById('deptHeaderSub').textContent = `${settings.institutionName} · ${settings.academicTerm}`;
             document.getElementById('sidebarTerm').textContent = settings.academicTerm;
-            document.getElementById('thresholdSub').textContent = `Below ${settings.attendanceThreshold}% eligibility rule`;
+            document.getElementById('thresholdSub').textContent = `Below ${settings.attendanceThreshold}% threshold`;
 
-            // 1. Total Students & Sem 3 / Sem 4 Breakdown
             document.getElementById('totalStudents').textContent = students.length;
             const sem3Count = students.filter(s => String(s.semester) === '3').length;
             const sem4Count = students.filter(s => String(s.semester) === '4').length;
             const otherSem = students.length - sem3Count - sem4Count;
             document.getElementById('semBreakdown').textContent = otherSem > 0
-                ? `Sem 3: ${sem3Count} • Sem 4: ${sem4Count} • Other: ${otherSem}`
-                : `Sem 3: ${sem3Count} • Sem 4: ${sem4Count}`;
+                ? `Sem 3: ${sem3Count} · Sem 4: ${sem4Count} · Other: ${otherSem}`
+                : `Sem 3: ${sem3Count} · Sem 4: ${sem4Count}`;
 
-            // 2. Present Today
             const today = new Date().toISOString().split('T')[0];
             const todayAtt = attendanceData[today] || {};
             const todayEntries = Object.values(todayAtt);
@@ -195,9 +215,8 @@
             document.getElementById('presentToday').textContent = presentCount;
             document.getElementById('presentTodaySub').textContent = todayEntries.length > 0
                 ? `${Math.round((presentCount / todayEntries.length) * 100)}% of ${todayEntries.length} marked`
-                : 'No attendance marked today';
+                : 'No session logged today';
 
-            // 3. Average Marks & SGPA
             let totalOverallMarks = 0;
             let totalSgpa = 0;
             let gradedCount = 0;
@@ -221,10 +240,9 @@
                 ? `${(totalOverallMarks / gradedCount).toFixed(1)}%`
                 : '0%';
             document.getElementById('avgSgpaSub').textContent = gradedCount
-                ? `Avg SGPA: ${(totalSgpa / gradedCount).toFixed(2)} / 10`
-                : 'No grades recorded yet';
+                ? `Mean SGPA: ${(totalSgpa / gradedCount).toFixed(2)} / 10`
+                : 'No grades entered';
 
-            // 4. Attendance Shortage Watchlist & Top Performers
             const shortageList = [];
             students.forEach(s => {
                 const stats = getStudentAttendanceStats(s.id, attendanceData);
@@ -234,7 +252,6 @@
             });
             document.getElementById('shortageCount').textContent = shortageList.length;
 
-            // Render Top Performers
             const topBody = document.querySelector('#topPerformersTable tbody');
             const ranked = students
                 .filter(s => marksData[s.id])
@@ -249,40 +266,43 @@
             topBody.innerHTML = ranked.length
                 ? ranked.map(r => `
                     <tr>
-                        <td><strong>${escapeHtml(r.student.name)}</strong><br><small style="color:var(--text-muted-color)">${escapeHtml(r.student.id)}</small></td>
+                        <td>
+                            <strong>${escapeHtml(r.student.name)}</strong>
+                            <div class="mono" style="color:var(--text-muted-color)">${escapeHtml(r.student.id)}</div>
+                        </td>
                         <td>${escapeHtml(r.student.section || r.student.department || '-')}</td>
-                        <td><strong>${r.sgpa.toFixed(2)}</strong> (${r.percent.toFixed(1)}%)</td>
+                        <td class="tabular"><strong>${r.sgpa.toFixed(2)}</strong> (${r.percent.toFixed(1)}%)</td>
                         <td><span class="badge ${r.grade === 'Fail' ? 'badge-danger' : 'badge-success'}">${escapeHtml(r.grade)}</span></td>
                     </tr>
                 `).join('')
-                : `<tr><td colspan="4" style="text-align:center;">No marks recorded yet.</td></tr>`;
+                : `<tr><td colspan="4" style="text-align:center;">No graded records available.</td></tr>`;
 
-            // Render Shortage Watchlist
             const shortageBody = document.querySelector('#shortageTable tbody');
             shortageList.sort((a, b) => a.percent - b.percent);
             shortageBody.innerHTML = shortageList.length
                 ? shortageList.map(item => `
                     <tr>
-                        <td><strong>${escapeHtml(item.student.name)}</strong><br><small style="color:var(--text-muted-color)">${escapeHtml(item.student.id)} • ${escapeHtml(item.student.section || 'CS')}</small></td>
-                        <td>${item.attended} / ${item.totalDays}</td>
-                        <td><strong>${item.percent}%</strong></td>
+                        <td>
+                            <strong>${escapeHtml(item.student.name)}</strong>
+                            <div class="mono" style="color:var(--text-muted-color)">${escapeHtml(item.student.id)} · ${escapeHtml(item.student.section || 'CS')}</div>
+                        </td>
+                        <td class="tabular">${item.attended} / ${item.totalDays}</td>
+                        <td class="tabular"><strong>${item.percent}%</strong></td>
                         <td><span class="badge badge-danger">Below ${settings.attendanceThreshold}%</span></td>
                     </tr>
                 `).join('')
-                : `<tr><td colspan="4" style="text-align:center;">All students meet the ${settings.attendanceThreshold}% attendance threshold! 🎉</td></tr>`;
+                : `<tr><td colspan="4" style="text-align:center;">All students meet the ${settings.attendanceThreshold}% attendance requirement.</td></tr>`;
 
-            // --- Charts ---
             chartInstances.forEach(c => c.destroy());
             chartInstances = [];
 
             const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-            const primaryColor = cssVar('--primary-color') || '#2563EB';
-            const secondaryColor = cssVar('--secondary-color') || '#7C3AED';
-            const textColor = cssVar('--text-color') || '#1F2937';
-            const mutedColor = cssVar('--text-muted-color') || '#6B7280';
-            const gridColor = cssVar('--border') || '#E5E7EB';
+            const primaryColor = cssVar('--primary-color') || '#1d4ed8';
+            const secondaryColor = cssVar('--secondary-color') || '#4f46e5';
+            const textColor = cssVar('--text-color') || '#0f172a';
+            const mutedColor = cssVar('--text-muted-color') || '#64748b';
+            const gridColor = cssVar('--border') || '#e2e8f0';
 
-            // Track Distribution
             const trackCounts = {};
             students.forEach(s => {
                 const label = s.track || s.department || 'Core CS';
@@ -297,12 +317,13 @@
                         label: 'Students',
                         data: Object.keys(trackCounts).length ? Object.values(trackCounts) : [0],
                         backgroundColor: primaryColor,
-                        borderRadius: 6
+                        borderRadius: 4,
+                        maxBarThickness: 38
                     }]
                 },
                 options: {
                     maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: textColor } } },
+                    plugins: { legend: { display: false } },
                     scales: {
                         x: { ticks: { color: mutedColor }, grid: { display: false } },
                         y: { beginAtZero: true, ticks: { stepSize: 1, color: mutedColor }, grid: { color: gridColor } }
@@ -310,7 +331,6 @@
                 }
             }));
 
-            // Attendance Doughnut
             let totalPresent = 0;
             let totalAbsent = 0;
             Object.values(attendanceData).forEach(day => {
@@ -326,42 +346,41 @@
                     labels: ['Present', 'Absent'],
                     datasets: [{
                         data: [totalPresent, totalAbsent],
-                        backgroundColor: [cssVar('--success') || '#10B981', cssVar('--danger') || '#EF4444'],
+                        backgroundColor: [cssVar('--success') || '#059669', cssVar('--danger') || '#dc2626'],
                         borderWidth: 0
                     }]
                 },
                 options: {
                     maintainAspectRatio: false,
-                    cutout: '70%',
-                    plugins: { legend: { labels: { color: textColor } } }
+                    cutout: '72%',
+                    plugins: { legend: { position: 'bottom', labels: { color: textColor, boxWidth: 12 } } }
                 }
             }));
 
-            // Core CS Subject Averages
             const avgSubs = subSums.map(sum => gradedCount ? Number((sum / gradedCount).toFixed(1)) : 0);
             chartInstances.push(new Chart(document.getElementById('marksChart').getContext('2d'), {
                 type: 'line',
                 data: {
                     labels: [
-                        'Sub 1 (DSA / DBMS)',
-                        'Sub 2 (OOP / Algorithms)',
-                        'Sub 3 (Discrete Math / Networks)',
-                        'Sub 4 (COA / Software Eng.)',
-                        'Sub 5 (OS / Theory of Comp.)'
+                        'DSA / DBMS',
+                        'OOP / Algorithms',
+                        'Discrete Math / Networks',
+                        'COA / Software Eng.',
+                        'OS / Theory of Comp.'
                     ],
                     datasets: [{
-                        label: 'Class Average Marks',
+                        label: 'Class Mean',
                         data: avgSubs,
                         borderColor: secondaryColor,
-                        backgroundColor: 'rgba(124, 58, 237, 0.12)',
+                        backgroundColor: 'rgba(79, 70, 229, 0.08)',
                         fill: true,
-                        tension: 0.35,
-                        pointRadius: 5
+                        tension: 0.25,
+                        pointRadius: 4
                     }]
                 },
                 options: {
                     maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: textColor } } },
+                    plugins: { legend: { display: false } },
                     scales: {
                         x: { ticks: { color: mutedColor }, grid: { display: false } },
                         y: { min: 0, max: 100, ticks: { color: mutedColor }, grid: { color: gridColor } }
@@ -370,7 +389,6 @@
             }));
         }
 
-        // Top Navbar Live Quick-Search
         function initQuickSearch() {
             const input = document.getElementById('dashboardSearch');
             const dropdown = document.getElementById('searchDropdown');
@@ -391,15 +409,15 @@
                 ).slice(0, 6);
 
                 if (matches.length === 0) {
-                    dropdown.innerHTML = `<div class="search-result-item"><span>No matching CS students</span></div>`;
+                    dropdown.innerHTML = `<div class="search-result-item"><span>No matching students</span></div>`;
                 } else {
                     dropdown.innerHTML = matches.map(s => `
                         <div class="search-result-item" data-id="${escapeHtml(s.id)}">
                             <div>
                                 <strong>${escapeHtml(s.name)}</strong>
-                                <div style="font-size:0.75rem;color:var(--text-muted-color)">${escapeHtml(s.id)} • ${escapeHtml(s.section || 'CS')} • Sem ${escapeHtml(s.semester)}</div>
+                                <div class="mono" style="font-size:0.75rem;color:var(--text-muted-color)">${escapeHtml(s.id)} · ${escapeHtml(s.section || 'CS')} · Sem ${escapeHtml(s.semester)}</div>
                             </div>
-                            <span class="badge badge-primary">${escapeHtml(s.track || 'Core CS')}</span>
+                            <span class="badge badge-neutral">${escapeHtml(s.track || 'Core CS')}</span>
                         </div>
                     `).join('');
                 }

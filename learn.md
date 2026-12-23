@@ -1,36 +1,28 @@
-# Smart Student Management System (2nd Year CS Edition) — Architecture Guide
+# Architecture Notes
 
-Welcome to the documentation for **SmartSMS (2nd Year CS Edition)**. This guide explains the architecture, data structures, core modules, and engineering design choices used in the project.
+This document summarizes the structure, storage schema, and design decisions behind the CSE Student Portal.
 
-## Introduction
+## Stack
 
-SmartSMS is a responsive, client-side web application tailored to managing **2nd-year Computer Science (Semester 3 & Semester 4)** cohorts. It helps faculty and student coordinators manage student profiles, track daily attendance with **75% eligibility alerts**, evaluate core CS subjects using a **10-point SGPA** scale with backlog detection, and generate printable semester transcripts.
+- **HTML5 & CSS3**: Multi-page layout with CSS custom properties for light and dark themes, responsive drawer navigation on narrow viewports, and print rules (`@media print`) for grade cards.
+- **Vanilla JavaScript (ES6+)**: Page-specific scripts backed by shared helpers in `js/app.js`.
+- **Chart.js**: Bar, doughnut, and line charts on the overview page that re-render when the color theme changes.
+- **LocalStorage**: Browser persistence with JSON export/import in `settings.html`.
 
-## Technology Stack
+## Storage Schema
 
-- **HTML5**: Semantic multi-page structure (`index.html`, `dashboard.html`, `students.html`, `attendance.html`, `marks.html`, `settings.html`).
-- **CSS3 (Vanilla)**: Custom properties (`:root` / `[data-theme="dark"]`) for Light/Dark theming, Glassmorphism on the login card, Flexbox, CSS Grid, responsive mobile sidebar drawer, and `@media print` transcript support.
-- **JavaScript (Vanilla ES6+)**: Modular per-page scripts backed by a shared core (`js/app.js`) with `escapeHtml()` sanitization and event delegation.
-- **LocalStorage API**: Persistent browser storage with JSON export/import backup support.
-- **Chart.js**: Interactive bar, doughnut, and line charts on the dashboard that adapt dynamically to Light/Dark theme changes.
-
-## Architecture & Data Structures
-
-### 1. Storage Schema (`localStorage`)
-| Key | Data Structure | Purpose |
+| Key | Format | Purpose |
 | :--- | :--- | :--- |
-| `students` | Array of student objects | Stores `id`, `name`, `email`, `department`, `section`, `semester`, `track`, `github`, `phone` |
-| `attendance_data` | Nested Hash Map `{ [date]: { [studentId]: boolean } }` | $O(1)$ lookup per `(date, studentId)` pair |
-| `marks_data` | Hash Map `{ [studentId]: MarksRecord }` | Stores `sub1`–`sub5`, `total`, `percent`, `sgpa`, `grade`, `failedSubjects` |
-| `sms_settings` | Config object | Department name, term label, `attendanceThreshold` (default `75`), `passingMarks` (default `40`) |
-| `theme` | String (`'light'` \| `'dark'`) | Persists UI color theme |
+| `students` | Array of student objects | Stores `id`, `name`, `email`, `department`, `section`, `semester`, `track`, `github`, and `phone` |
+| `attendance_data` | Nested map `{ [date]: { [studentId]: boolean } }` | Stores daily attendance for O(1) lookup by date and roll number |
+| `marks_data` | Map `{ [studentId]: MarksRecord }` | Stores `sub1`–`sub5`, `total`, `percent`, `sgpa`, `grade`, and `failedSubjects` |
+| `sms_settings` | Configuration object | Department name, term label, `attendanceThreshold` (default `75`), and `passingMarks` (default `40`) |
+| `theme` | `'light' \| 'dark'` | Persists the selected color theme |
 
-### 2. Core Modules
-- `js/app.js`: Shared `Store` wrapper, `CS_CURRICULUM` (`CS301`–`CS305` for Sem 3 and `CS401`–`CS405` for Sem 4), `calculateGradeAndSgpa()`, `getStudentAttendanceStats()`, collision-free `generateId()`, `seedDemoData()`, `escapeHtml()`, mobile sidebar toggle, theme management, and toast notifications.
-- `js/students.js`: ID-based CRUD (safe under active filters/sorting), cascade cleanup of attendance/marks on delete, GitHub profile link rendering, and RFC-4180 escaped CSV export.
-- `js/attendance.js`: Maintains an in-memory `draftDayMap` per date so filtering/searching never overwrites hidden students when saving, plus live cumulative attendance % and shortage badges.
-- `js/marks.js`: Dynamically switches subject labels based on the selected student's semester, computes 10-point SGPA + per-subject backlog status on the fly, and renders a printable marksheet modal.
-- `js/settings.js`: Policy configuration, sample data reset, full JSON backup export/import with validation, and curriculum reference.
+## Module Breakdown
 
----
-*Built for 2nd-Year Computer Science academic project evaluation.*
+- `js/app.js`: Shared `Store` helper, `CS_CURRICULUM` definitions, `calculateGradeAndSgpa()`, `getStudentAttendanceStats()`, collision-safe `generateId()`, `seedDemoData()`, `escapeHtml()`, and navigation/theme setup.
+- `js/students.js`: Roll-number-based CRUD using event delegation (safe under active filters and sorting), cascade cleanup on deletion, and RFC-4180 CSV export.
+- `js/attendance.js`: Keeps an in-memory `draftDayMap` for the selected session date so filtering or searching does not discard hidden rows when saving.
+- `js/marks.js`: Updates course labels dynamically from the selected student's semester, computes SGPA and backlog counts on input, and renders printable grade cards.
+- `js/settings.js`: Updates policy thresholds (recalculating stored grades when passing marks change), handles JSON backup export/import, and lists the second-year core courses.

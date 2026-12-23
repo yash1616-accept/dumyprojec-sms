@@ -1,20 +1,17 @@
-# Smart Student Management System (2nd Year CS Edition)
+# CSE Student Portal (Second Year)
 
-A responsive, zero-dependency web application built with **HTML5**, **CSS3**, **Vanilla JavaScript (ES6+)**, **Chart.js**, and **LocalStorage**—tailored specifically for **2nd-year Computer Science (Semester 3 & Semester 4)** cohorts.
+A client-side student management portal built with HTML, CSS, JavaScript, Chart.js, and `localStorage`, tailored for second-year Computer Science & Engineering cohorts (Semesters 3 and 4).
 
-## Key Features
+## Modules
 
-- **Overview Dashboard (`dashboard.html`)**: Live KPIs (Total CS Students with Sem 3/4 breakdown, Present Today, Class Average & SGPA, and Attendance Alerts), quick student search dropdown, interactive Chart.js visualizations (CS Track Distribution, Attendance Ratio, Core CS Subject Averages), Top Performers leaderboard, and Attendance Shortage Watchlist.
-- **CS Student Directory (`students.html`)**: Full CRUD with collision-free roll number generation (`CS24xxx`), section (`CSE-A`, `CSE-B`, `CSE-C`, `AI-DS`), semester (`Sem 3`/`Sem 4` focus), specialization track, GitHub handle linking, multi-filter search, sorting, profile modal, and RFC-4180 CSV export.
-- **Attendance & 75% Rule Alerts (`attendance.html`)**: Date-wise attendance marking with search/section/semester filtering (preserving hidden rows on save), bulk mark visible present/absent actions, and real-time cumulative attendance percentage tracking against the configurable 75% eligibility rule.
-- **Marks, 10-Point SGPA & Printable Transcripts (`marks.html`)**: Dynamic 2nd-year CS core curriculum labels (`CS301`–`CS305` for Sem 3, `CS401`–`CS405` for Sem 4), live total/percentage/SGPA/grade calculation, per-subject backlog detection, and printable semester grade cards.
-- **Settings & JSON Backup (`settings.html`)**: Configure department name, academic term, attendance threshold, and passing marks; load/reset sample 2nd-year CS data; export/import full JSON backups; and inspect the 2nd-year CS curriculum reference.
-- **Light/Dark Theme & Mobile Navigation**: Persistent Light/Dark mode across all pages and responsive mobile sidebar drawer.
+- **Overview (`dashboard.html`)**: Cohort KPIs (enrolled count, daily attendance, mean score/SGPA, shortage alerts), specialization track chart, cumulative attendance chart, subject-wise averages, top academic standing, and attendance watchlist.
+- **Students (`students.html`)**: Add, view, edit, and remove student records (`CS24xxx`), filter by section and semester, sort alphabetically, link GitHub handles, and export rosters to CSV.
+- **Attendance (`attendance.html`)**: Date-based roll call with section/semester filtering, bulk present/absent toggles, and cumulative attendance percentage tracking against a configurable threshold (default 75%).
+- **Grades & SGPA (`marks.html`)**: Automatic course labels for Semester 3 (`CS301`–`CS305`) and Semester 4 (`CS401`–`CS405`), live 10-point SGPA calculation, per-subject backlog detection, and printable grade cards.
+- **Settings (`settings.html`)**: Configure department name, term label, attendance threshold, and passing marks; reset sample data; export or import full JSON backups.
 
-## Quick Start
+## Running Locally
 
-1. Open `index.html` in any modern browser (or serve the folder with a local static server such as VS Code Live Server or `python -m http.server 8000`).
-2. Sign in with the demo credentials:
-   - **Username:** `admin`
-   - **Password:** `admin`
-3. Sample 2nd-year CS students, 5 days of attendance, and subject marks are automatically seeded on first launch. See [learn.md](learn.md) for architecture and data structure details.
+Open `index.html` in a browser or serve the directory with any static file server (for example `python -m http.server 8000`).
+
+Demo credentials: `admin` / `admin`. Sample second-year CS records are seeded automatically on first load.

@@ -21,12 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebarTerm = document.getElementById('sidebarTerm');
     if (sidebarTerm) sidebarTerm.textContent = settings.academicTerm;
     document.getElementById('passingHint').textContent =
-        `Evaluate 2nd-year CS core subjects (Passing threshold: ${settings.passingMarks}/100 per subject)`;
+        `Minimum passing requirement: ${settings.passingMarks}/100 per subject`;
 
     students.forEach(student => {
         const option = document.createElement('option');
         option.value = student.id;
-        option.textContent = `${student.id} - ${student.name} (Sem ${student.semester})`;
+        option.textContent = `${student.id} — ${student.name} (Sem ${student.semester})`;
         studentSelect.appendChild(option);
     });
 
@@ -67,14 +67,14 @@ document.addEventListener('DOMContentLoaded', () => {
             dispStatus.textContent = calc.hasBacklog
                 ? `Backlog (${calc.failedSubjects})`
                 : 'Pass';
-            dispGrade.style.color = calc.grade === 'Fail' ? '#fecaca' : 'white';
+            dispGrade.classList.toggle('is-fail', calc.grade === 'Fail');
         } else {
             dispTotal.textContent = '0';
             dispPercent.textContent = '0%';
             dispSgpa.textContent = '0.00';
             dispStatus.textContent = '-';
             dispGrade.textContent = '-';
-            dispGrade.style.color = 'white';
+            dispGrade.classList.remove('is-fail');
         }
     }
 
@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const id = studentSelect.value;
         if (!id) {
-            showToast('Please select a student', 'error');
+            showToast('Select a student first', 'error');
             return;
         }
 
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
         marksData[id] = { ...scores, ...calc };
         Store.saveMarks(marksData);
 
-        showToast('Marks & SGPA Saved!', 'success');
+        showToast('Grades and SGPA saved', 'success');
         renderTable();
     });
 
@@ -156,23 +156,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 const gradeLabel = calc.hasBacklog ? `Fail (${calc.failedSubjects} BL)` : calc.grade;
 
                 tr.innerHTML = `
-                    <td><strong>${escapeHtml(student.id)}</strong></td>
+                    <td class="mono"><strong>${escapeHtml(student.id)}</strong></td>
                     <td>${escapeHtml(student.name)}</td>
-                    <td>${escapeHtml(student.section || student.department)} • Sem ${escapeHtml(student.semester)}</td>
-                    <td>${calc.total} / 500</td>
-                    <td>${calc.percent.toFixed(2)}%</td>
-                    <td><strong>${calc.sgpa.toFixed(2)}</strong></td>
+                    <td>${escapeHtml(student.section || student.department)} · Sem ${escapeHtml(student.semester)}</td>
+                    <td class="tabular">${calc.total} / 500</td>
+                    <td class="tabular">${calc.percent.toFixed(2)}%</td>
+                    <td class="tabular"><strong>${calc.sgpa.toFixed(2)}</strong></td>
                     <td><span class="badge ${badgeClass}">${escapeHtml(gradeLabel)}</span></td>
                     <td>
-                        <button class="btn btn-outline btn-sm" data-transcript="${escapeHtml(student.id)}">📄 View</button>
+                        <button class="btn btn-outline btn-sm" data-transcript="${escapeHtml(student.id)}">${ICONS.file} View</button>
                     </td>
                 `;
             } else {
                 tr.innerHTML = `
-                    <td><strong>${escapeHtml(student.id)}</strong></td>
+                    <td class="mono"><strong>${escapeHtml(student.id)}</strong></td>
                     <td>${escapeHtml(student.name)}</td>
-                    <td>${escapeHtml(student.section || student.department)} • Sem ${escapeHtml(student.semester)}</td>
-                    <td colspan="5" style="color:var(--text-muted-color);">Marks not entered</td>
+                    <td>${escapeHtml(student.section || student.department)} · Sem ${escapeHtml(student.semester)}</td>
+                    <td colspan="5" style="color:var(--text-muted-color);">Not graded</td>
                 `;
             }
             marksTableBody.appendChild(tr);
@@ -193,9 +193,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const passed = score >= settings.passingMarks;
             return `
                 <tr>
-                    <td><strong>${escapeHtml(subj.code)}</strong></td>
+                    <td class="mono"><strong>${escapeHtml(subj.code)}</strong></td>
                     <td>${escapeHtml(subj.name)}</td>
-                    <td>${score} / 100</td>
+                    <td class="tabular">${score} / 100</td>
                     <td><span class="badge ${passed ? 'badge-success' : 'badge-danger'}">${passed ? 'Pass' : 'Backlog'}</span></td>
                 </tr>
             `;
@@ -204,14 +204,14 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('transcriptBody').innerHTML = `
             <div class="transcript-header">
                 <h3>${escapeHtml(settings.institutionName)}</h3>
-                <p style="font-size:0.85rem;">Semester Grade Card • ${escapeHtml(settings.academicTerm)}</p>
+                <p style="font-size:0.82rem;">Statement of Grades · ${escapeHtml(settings.academicTerm)}</p>
             </div>
             <div class="transcript-meta">
-                <div><strong>Name:</strong> ${escapeHtml(student.name)}</div>
-                <div><strong>Roll No:</strong> ${escapeHtml(student.id)}</div>
+                <div><strong>Student:</strong> ${escapeHtml(student.name)}</div>
+                <div><strong>Roll No:</strong> <span class="mono">${escapeHtml(student.id)}</span></div>
                 <div><strong>Section:</strong> ${escapeHtml(student.section || student.department)}</div>
                 <div><strong>Semester:</strong> Semester ${escapeHtml(student.semester)}</div>
-                <div><strong>CS Track:</strong> ${escapeHtml(student.track || 'Core CS')}</div>
+                <div><strong>Track:</strong> ${escapeHtml(student.track || 'Core CS')}</div>
                 <div><strong>Attendance:</strong> ${att.percent !== null ? `${att.percent}%` : 'N/A'}</div>
             </div>
             <div class="table-container">
@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <thead>
                         <tr>
                             <th>Code</th>
-                            <th>Subject</th>
+                            <th>Course Title</th>
                             <th>Marks</th>
                             <th>Result</th>
                         </tr>
@@ -227,10 +227,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     <tbody>${subjectRows}</tbody>
                 </table>
             </div>
-            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-top:1rem; padding:0.9rem; background:var(--bg-color); border-radius:var(--radius-md);">
-                <div><strong>Total:</strong> ${calc.total} / 500</div>
-                <div><strong>Percentage:</strong> ${calc.percent.toFixed(2)}%</div>
-                <div><strong>SGPA:</strong> ${calc.sgpa.toFixed(2)} / 10</div>
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-top:1rem; padding:0.85rem 1rem; background:var(--bg-color); border:1px solid var(--border); border-radius:var(--radius-md); font-size:0.88rem;">
+                <div class="tabular"><strong>Total:</strong> ${calc.total} / 500</div>
+                <div class="tabular"><strong>Percentage:</strong> ${calc.percent.toFixed(2)}%</div>
+                <div class="tabular"><strong>SGPA:</strong> ${calc.sgpa.toFixed(2)} / 10</div>
                 <div><strong>Grade:</strong> <span class="badge ${calc.grade === 'Fail' ? 'badge-danger' : 'badge-success'}">${escapeHtml(calc.grade)}</span></div>
             </div>
         `;

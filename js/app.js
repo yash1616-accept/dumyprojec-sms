@@ -1,4 +1,4 @@
-// Smart Student Management System (2nd Year CS Edition) - Global Utilities & Store
+// CSE Academic Portal - Shared Store, Curriculum & UI Utilities
 
 const STORAGE_KEYS = {
     STUDENTS: 'students',
@@ -11,12 +11,11 @@ const STORAGE_KEYS = {
 
 const DEFAULT_SETTINGS = {
     institutionName: 'Department of Computer Science & Engineering',
-    academicTerm: '2nd Year (Sem 3 & Sem 4) • 2026-27',
+    academicTerm: 'Second Year (Sem 3 & 4) · 2026-27',
     attendanceThreshold: 75,
     passingMarks: 40
 };
 
-// 2nd-Year Computer Science Core Curriculum (5 subjects per semester)
 const CS_CURRICULUM = {
     '3': [
         { key: 'sub1', code: 'CS301', name: 'Data Structures & Algorithms' },
@@ -35,17 +34,28 @@ const CS_CURRICULUM = {
     default: [
         { key: 'sub1', code: 'CS201', name: 'Data Structures' },
         { key: 'sub2', code: 'CS202', name: 'OOP (Java / C++)' },
-        { key: 'sub3', code: 'CS203', name: 'DBMS' },
+        { key: 'sub3', code: 'CS203', name: 'Database Management' },
         { key: 'sub4', code: 'CS204', name: 'Operating Systems' },
-        { key: 'sub5', code: 'CS205', name: 'Discrete Math' }
+        { key: 'sub5', code: 'CS205', name: 'Discrete Mathematics' }
     ]
+};
+
+const ICONS = {
+    sun: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+    moon: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    eye: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    edit: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>',
+    trash: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+    file: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    check: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    alert: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    x: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>'
 };
 
 function getSubjectsForSemester(semester) {
     return CS_CURRICULUM[String(semester)] || CS_CURRICULUM.default;
 }
 
-// --- Safe Storage Access ---
 function readJSON(key, fallback) {
     try {
         const raw = localStorage.getItem(key);
@@ -70,7 +80,6 @@ const Store = {
     saveSettings: (settings) => writeJSON(STORAGE_KEYS.SETTINGS, { ...DEFAULT_SETTINGS, ...settings })
 };
 
-// --- Security & Formatting Helpers ---
 function escapeHtml(value) {
     if (value === null || value === undefined) return '';
     return String(value)
@@ -86,7 +95,6 @@ function sanitizeGitHubHandle(handle) {
     return String(handle).trim().replace(/^@/, '').replace(/[^a-zA-Z0-9-]/g, '');
 }
 
-// --- Academic Calculations (10-point SGPA + Letter Grade + Backlog check) ---
 function calculateGradeAndSgpa(scores, passingMarks = Store.getSettings().passingMarks) {
     const vals = [scores.sub1, scores.sub2, scores.sub3, scores.sub4, scores.sub5].map(v => Number(v) || 0);
     const total = vals.reduce((sum, v) => sum + v, 0);
@@ -125,7 +133,6 @@ function calculateGradeAndSgpa(scores, passingMarks = Store.getSettings().passin
     };
 }
 
-// --- Attendance Analytics ---
 function getStudentAttendanceStats(studentId, attendanceData = Store.getAttendance()) {
     let attended = 0;
     let totalDays = 0;
@@ -141,7 +148,6 @@ function getStudentAttendanceStats(studentId, attendanceData = Store.getAttendan
     return { attended, totalDays, percent };
 }
 
-// --- Collision-Free CS Student ID Generator ---
 function generateId() {
     const students = Store.getStudents();
     const existingIds = new Set(students.map(s => s.id));
@@ -152,101 +158,20 @@ function generateId() {
     return `CS${num}`;
 }
 
-// --- Seed Realistic 2nd-Year CS Demo Data ---
 function seedDemoData(force = false) {
     if (!force && localStorage.getItem(STORAGE_KEYS.INITIALIZED)) {
         return false;
     }
 
     const sampleStudents = [
-        {
-            id: 'CS24001',
-            name: 'Aarav Sharma',
-            email: 'aarav.sharma@cs.edu',
-            department: 'Computer Science',
-            section: 'CSE-A',
-            semester: '3',
-            track: 'Systems & Core CS',
-            github: 'aarav-codes',
-            phone: '9876543210'
-        },
-        {
-            id: 'CS24002',
-            name: 'Priya Nair',
-            email: 'priya.nair@cs.edu',
-            department: 'Computer Science',
-            section: 'CSE-A',
-            semester: '3',
-            track: 'AI & ML',
-            github: 'priyanair-ml',
-            phone: '9876543211'
-        },
-        {
-            id: 'CS24003',
-            name: 'Rohan Verma',
-            email: 'rohan.verma@cs.edu',
-            department: 'Computer Science',
-            section: 'CSE-A',
-            semester: '3',
-            track: 'Full-Stack Web',
-            github: 'rohanv-dev',
-            phone: '9876543212'
-        },
-        {
-            id: 'CS24004',
-            name: 'Sneha Kulkarni',
-            email: 'sneha.k@cs.edu',
-            department: 'Computer Science',
-            section: 'CSE-B',
-            semester: '4',
-            track: 'Cybersecurity',
-            github: 'sneha-sec',
-            phone: '9876543213'
-        },
-        {
-            id: 'CS24005',
-            name: 'Karthik Reddy',
-            email: 'karthik.r@cs.edu',
-            department: 'Computer Science',
-            section: 'CSE-B',
-            semester: '4',
-            track: 'Competitive Programming',
-            github: 'karthik-cp',
-            phone: '9876543214'
-        },
-        {
-            id: 'CS24006',
-            name: 'Ananya Iyer',
-            email: 'ananya.iyer@cs.edu',
-            department: 'Computer Science',
-            section: 'CSE-B',
-            semester: '4',
-            track: 'AI & ML',
-            github: 'ananya-ai',
-            phone: '9876543215'
-        },
-        {
-            id: 'CS24007',
-            name: 'Devansh Patel',
-            email: 'devansh.p@cs.edu',
-            department: 'Computer Science',
-            section: 'CSE-A',
-            semester: '3',
-            track: 'Full-Stack Web',
-            github: 'devansh-js',
-            phone: '9876543216'
-        },
-        {
-            id: 'CS24008',
-            name: 'Meera Krishnan',
-            email: 'meera.k@cs.edu',
-            department: 'Computer Science',
-            section: 'CSE-B',
-            semester: '4',
-            track: 'Systems & Core CS',
-            github: 'meera-os',
-            phone: '9876543217'
-        }
+        { id: 'CS24001', name: 'Aarav Sharma', email: 'aarav.sharma@cs.edu', department: 'Computer Science', section: 'CSE-A', semester: '3', track: 'Systems & Core CS', github: 'aarav-codes', phone: '9876543210' },
+        { id: 'CS24002', name: 'Priya Nair', email: 'priya.nair@cs.edu', department: 'Computer Science', section: 'CSE-A', semester: '3', track: 'AI & ML', github: 'priyanair-ml', phone: '9876543211' },
+        { id: 'CS24003', name: 'Rohan Verma', email: 'rohan.verma@cs.edu', department: 'Computer Science', section: 'CSE-A', semester: '3', track: 'Full-Stack Web', github: 'rohanv-dev', phone: '9876543212' },
+        { id: 'CS24004', name: 'Sneha Kulkarni', email: 'sneha.k@cs.edu', department: 'Computer Science', section: 'CSE-B', semester: '4', track: 'Cybersecurity', github: 'sneha-sec', phone: '9876543213' },
+        { id: 'CS24005', name: 'Karthik Reddy', email: 'karthik.r@cs.edu', department: 'Computer Science', section: 'CSE-B', semester: '4', track: 'Competitive Programming', github: 'karthik-cp', phone: '9876543214' },
+        { id: 'CS24006', name: 'Ananya Iyer', email: 'ananya.iyer@cs.edu', department: 'Computer Science', section: 'CSE-B', semester: '4', track: 'AI & ML', github: 'ananya-ai', phone: '9876543215' },
+        { id: 'CS24007', name: 'Devansh Patel', email: 'devansh.p@cs.edu', department: 'Computer Science', section: 'CSE-A', semester: '3', track: 'Full-Stack Web', github: 'devansh-js', phone: '9876543216' },
+        { id: 'CS24008', name: 'Meera Krishnan', email: 'meera.k@cs.edu', department: 'Computer Science', section: 'CSE-B', semester: '4', track: 'Systems & Core CS', github: 'meera-os', phone: '9876543217' }
     ];
 
     const getDateOffset = (daysAgo) => {
@@ -255,7 +180,6 @@ function seedDemoData(force = false) {
         return d.toISOString().split('T')[0];
     };
 
-    // 5 days of attendance; CS24003 (40%) and CS24007 (60%) sit below the 75% rule for alert testing
     const sampleAttendance = {
         [getDateOffset(4)]: { CS24001: true, CS24002: true, CS24003: false, CS24004: true, CS24005: true, CS24006: true, CS24007: false, CS24008: true },
         [getDateOffset(3)]: { CS24001: true, CS24002: true, CS24003: true, CS24004: true, CS24005: false, CS24006: true, CS24007: true, CS24008: true },
@@ -267,7 +191,7 @@ function seedDemoData(force = false) {
     const rawMarks = {
         CS24001: { sub1: 94, sub2: 88, sub3: 91, sub4: 85, sub5: 90 },
         CS24002: { sub1: 92, sub2: 95, sub3: 89, sub4: 87, sub5: 91 },
-        CS24003: { sub1: 68, sub2: 74, sub3: 36, sub4: 65, sub5: 70 }, // Backlog in Discrete Math
+        CS24003: { sub1: 68, sub2: 74, sub3: 36, sub4: 65, sub5: 70 },
         CS24004: { sub1: 86, sub2: 84, sub3: 90, sub4: 82, sub5: 88 },
         CS24005: { sub1: 97, sub2: 96, sub3: 85, sub4: 81, sub5: 93 },
         CS24006: { sub1: 88, sub2: 90, sub3: 84, sub4: 89, sub5: 86 },
@@ -293,7 +217,6 @@ function seedDemoData(force = false) {
     return true;
 }
 
-// --- Setup Theme, Mobile Nav, Logout, and Toasts ---
 document.addEventListener('DOMContentLoaded', () => {
     seedDemoData(false);
     initTheme();
@@ -302,7 +225,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initLogoutButtons();
 });
 
-// --- Theme Management ---
 function initTheme() {
     const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
@@ -310,14 +232,11 @@ function initTheme() {
     const themeToggles = document.querySelectorAll('.theme-toggle');
     themeToggles.forEach(toggle => {
         updateThemeIcon(toggle, savedTheme);
-
         toggle.addEventListener('click', () => {
             const currentTheme = document.documentElement.getAttribute('data-theme');
             const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-
             document.documentElement.setAttribute('data-theme', newTheme);
             localStorage.setItem(STORAGE_KEYS.THEME, newTheme);
-
             themeToggles.forEach(t => updateThemeIcon(t, newTheme));
             window.dispatchEvent(new CustomEvent('themeChanged', { detail: { theme: newTheme } }));
         });
@@ -325,10 +244,9 @@ function initTheme() {
 }
 
 function updateThemeIcon(btn, theme) {
-    btn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
+    btn.innerHTML = theme === 'dark' ? ICONS.sun : ICONS.moon;
 }
 
-// --- Mobile Sidebar Toggle ---
 function initMobileSidebar() {
     const sidebar = document.querySelector('.sidebar');
     const toggleBtn = document.getElementById('mobileMenuBtn');
@@ -354,17 +272,14 @@ function initMobileSidebar() {
     backdrop.addEventListener('click', closeSidebar);
 }
 
-// --- Logout Handler ---
 function initLogoutButtons() {
     document.querySelectorAll('.logout-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             sessionStorage.removeItem('sms_logged_in');
-            showToast('Logged out successfully', 'success');
         });
     });
 }
 
-// --- Toast Notifications ---
 function setupToastContainer() {
     if (!document.getElementById('toast-container')) {
         const container = document.createElement('div');
@@ -380,9 +295,9 @@ function showToast(message, type = 'success') {
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
 
-    let icon = '✅';
-    if (type === 'error') icon = '❌';
-    if (type === 'warning') icon = '⚠️';
+    let icon = ICONS.check;
+    if (type === 'error') icon = ICONS.x;
+    if (type === 'warning') icon = ICONS.alert;
 
     toast.innerHTML = `
         <div class="toast-icon">${icon}</div>
@@ -390,23 +305,17 @@ function showToast(message, type = 'success') {
     `;
 
     container.appendChild(toast);
-
-    setTimeout(() => {
-        toast.classList.add('show');
-    }, 10);
-
+    setTimeout(() => toast.classList.add('show'), 10);
     setTimeout(() => {
         toast.classList.remove('show');
-        setTimeout(() => {
-            toast.remove();
-        }, 300);
-    }, 3000);
+        setTimeout(() => toast.remove(), 220);
+    }, 2800);
 }
 
-// Global exports for non-module scripts
 window.STORAGE_KEYS = STORAGE_KEYS;
 window.DEFAULT_SETTINGS = DEFAULT_SETTINGS;
 window.CS_CURRICULUM = CS_CURRICULUM;
+window.ICONS = ICONS;
 window.Store = Store;
 window.getSubjectsForSemester = getSubjectsForSemester;
 window.escapeHtml = escapeHtml;

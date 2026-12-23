@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const sidebarTerm = document.getElementById('sidebarTerm');
     if (sidebarTerm) sidebarTerm.textContent = settings.academicTerm;
 
-    // Pre-fill search from ?search= query param if navigated from Dashboard
     const urlParams = new URLSearchParams(window.location.search);
     const initialQuery = urlParams.get('search') || '';
     if (initialQuery) {
@@ -55,38 +54,38 @@ document.addEventListener('DOMContentLoaded', () => {
         const attendanceData = Store.getAttendance();
         const threshold = Store.getSettings().attendanceThreshold;
 
-        document.getElementById('studentCountBadge').textContent = `${filtered.length} of ${students.length} students`;
+        document.getElementById('studentCountBadge').textContent = `${filtered.length} of ${students.length}`;
         tableBody.innerHTML = '';
 
         if (filtered.length === 0) {
-            tableBody.innerHTML = `<tr><td colspan="7" style="text-align:center;">No matching CS students found.</td></tr>`;
+            tableBody.innerHTML = `<tr><td colspan="7" style="text-align:center;">No matching students found.</td></tr>`;
             return;
         }
 
         filtered.forEach(student => {
             const att = getStudentAttendanceStats(student.id, attendanceData);
-            let attBadge = `<span class="badge badge-primary">No records</span>`;
+            let attBadge = `<span class="badge badge-neutral">Unrecorded</span>`;
             if (att.percent !== null) {
                 const cls = att.percent < threshold ? 'badge-danger' : 'badge-success';
-                attBadge = `<span class="badge ${cls}">${att.percent}%</span>`;
+                attBadge = `<span class="badge ${cls} tabular">${att.percent}%</span>`;
             }
 
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td><strong>${escapeHtml(student.id)}</strong></td>
+                <td class="mono"><strong>${escapeHtml(student.id)}</strong></td>
                 <td>
                     <div><strong>${escapeHtml(student.name)}</strong></div>
-                    <small style="color:var(--text-muted-color)">${escapeHtml(student.email)}</small>
+                    <div style="font-size:0.78rem; color:var(--text-muted-color)">${escapeHtml(student.email)}</div>
                 </td>
                 <td><span class="badge badge-primary">${escapeHtml(student.section || student.department || 'CSE')}</span></td>
-                <td>Sem ${escapeHtml(student.semester)}</td>
-                <td><span class="badge badge-purple">${escapeHtml(student.track || 'Core CS')}</span></td>
+                <td class="tabular">Sem ${escapeHtml(student.semester)}</td>
+                <td><span class="badge badge-neutral">${escapeHtml(student.track || 'Core CS')}</span></td>
                 <td>${attBadge}</td>
                 <td>
-                    <div style="display:flex; gap: 6px;">
-                        <button class="btn btn-outline btn-sm" data-action="view" data-id="${escapeHtml(student.id)}" title="View Profile">👁</button>
-                        <button class="btn btn-primary btn-sm" data-action="edit" data-id="${escapeHtml(student.id)}" title="Edit">✏️</button>
-                        <button class="btn btn-danger btn-sm" data-action="delete" data-id="${escapeHtml(student.id)}" title="Delete">🗑</button>
+                    <div style="display:flex; gap: 5px;">
+                        <button class="btn btn-outline btn-icon" data-action="view" data-id="${escapeHtml(student.id)}" title="View profile" aria-label="View profile">${ICONS.eye}</button>
+                        <button class="btn btn-outline btn-icon" data-action="edit" data-id="${escapeHtml(student.id)}" title="Edit student" aria-label="Edit student">${ICONS.edit}</button>
+                        <button class="btn btn-ghost-danger btn-icon" data-action="delete" data-id="${escapeHtml(student.id)}" title="Delete student" aria-label="Delete student">${ICONS.trash}</button>
                     </div>
                 </td>
             `;
@@ -98,12 +97,11 @@ document.addEventListener('DOMContentLoaded', () => {
         form.reset();
         editingIdInput.value = '';
         document.getElementById('studentSem').value = '3';
-        document.getElementById('formTitle').textContent = 'Add New CS Student';
-        document.getElementById('submitBtn').textContent = 'Add Student';
+        document.getElementById('formTitle').textContent = 'Register Student';
+        document.getElementById('submitBtn').textContent = 'Save Student';
         idInput.value = generateId();
     }
 
-    // Event Delegation on Table Actions (safe against search/filter/sort!)
     tableBody.addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-action]');
         if (!btn) return;
@@ -114,7 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
         else if (action === 'delete') deleteStudentById(id);
     });
 
-    // Form Submit (Add / Edit)
     form.addEventListener('submit', (e) => {
         e.preventDefault();
 
@@ -133,12 +130,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!editingId) {
             students.push(studentPayload);
-            showToast('CS Student Added Successfully!', 'success');
+            showToast('Student record added', 'success');
         } else {
             const idx = students.findIndex(s => s.id === editingId);
             if (idx !== -1) {
                 students[idx] = studentPayload;
-                showToast('Student Updated Successfully!', 'success');
+                showToast('Student record updated', 'success');
             }
         }
 
@@ -153,14 +150,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const student = students.find(s => s.id === id);
         if (!student) return;
 
-        if (!confirm(`Delete ${student.name} (${student.id}) and their attendance/marks records?`)) {
+        if (!confirm(`Remove ${student.name} (${student.id}) along with their attendance and grade records?`)) {
             return;
         }
 
         students = students.filter(s => s.id !== id);
         saveAll();
 
-        // Clean up orphaned records in Marks & Attendance
         const marksData = Store.getMarks();
         if (marksData[id]) {
             delete marksData[id];
@@ -178,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (editingIdInput.value === id) resetFormState();
         renderTable();
-        showToast('Student Deleted', 'error');
+        showToast('Student record removed', 'warning');
     }
 
     function startEditStudent(id) {
@@ -196,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('studentPhone').value = student.phone || '';
 
         document.getElementById('formTitle').textContent = `Edit Student (${student.id})`;
-        document.getElementById('submitBtn').textContent = 'Update Student';
+        document.getElementById('submitBtn').textContent = 'Update Record';
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -210,20 +206,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const gh = sanitizeGitHubHandle(student.github);
 
         const attText = att.percent !== null
-            ? `${att.percent}% (${att.attended}/${att.totalDays} classes)`
-            : 'No sessions recorded';
+            ? `${att.percent}% (${att.attended} of ${att.totalDays} sessions)`
+            : 'No attendance recorded';
         const academicText = calc
-            ? `SGPA ${calc.sgpa.toFixed(2)} • ${calc.percent.toFixed(1)}% (${calc.grade})`
-            : 'Marks not entered yet';
+            ? `SGPA ${calc.sgpa.toFixed(2)} · ${calc.percent.toFixed(1)}% (${calc.grade})`
+            : 'Grades not entered';
 
         document.getElementById('studentDetails').innerHTML = `
-            <p><strong>Roll No:</strong> ${escapeHtml(student.id)}</p>
+            <p><strong>Roll Number:</strong> <span class="mono">${escapeHtml(student.id)}</span></p>
             <p><strong>Name:</strong> ${escapeHtml(student.name)}</p>
             <p><strong>Email:</strong> ${escapeHtml(student.email)}</p>
-            <p><strong>Section &amp; Semester:</strong> ${escapeHtml(student.section || student.department)} • Semester ${escapeHtml(student.semester)}</p>
-            <p><strong>CS Track:</strong> <span class="badge badge-purple">${escapeHtml(student.track || 'Core CS')}</span></p>
+            <p><strong>Section &amp; Semester:</strong> ${escapeHtml(student.section || student.department)} · Semester ${escapeHtml(student.semester)}</p>
+            <p><strong>Track:</strong> ${escapeHtml(student.track || 'Core CS')}</p>
             <p><strong>GitHub:</strong> ${gh ? `<a href="https://github.com/${encodeURIComponent(gh)}" target="_blank" rel="noopener noreferrer">@${escapeHtml(gh)}</a>` : 'Not provided'}</p>
-            <p><strong>Phone:</strong> ${escapeHtml(student.phone)}</p>
+            <p><strong>Phone:</strong> <span class="tabular">${escapeHtml(student.phone)}</span></p>
             <hr style="border:none; border-top:1px solid var(--border); margin: 0.75rem 0;">
             <p><strong>Cumulative Attendance:</strong> ${escapeHtml(attText)}</p>
             <p><strong>Academic Standing:</strong> ${escapeHtml(academicText)}</p>
@@ -240,19 +236,17 @@ document.addEventListener('DOMContentLoaded', () => {
     filterSection.addEventListener('change', renderTable);
     filterSem.addEventListener('change', renderTable);
 
-    // Sort by Name
     sortNameBtn.addEventListener('click', () => {
         students.sort((a, b) => {
             const cmp = a.name.toLowerCase().localeCompare(b.name.toLowerCase());
             return nameSortAsc ? cmp : -cmp;
         });
         nameSortAsc = !nameSortAsc;
+        sortNameBtn.textContent = nameSortAsc ? 'Sort A–Z' : 'Sort Z–A';
         saveAll();
         renderTable();
-        showToast(`Sorted by Name ${nameSortAsc ? '(Z-A)' : '(A-Z)'}`, 'success');
     });
 
-    // RFC-4180 safe CSV Export
     function csvCell(value) {
         const str = String(value ?? '');
         return `"${str.replace(/"/g, '""')}"`;
@@ -260,10 +254,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     exportBtn.addEventListener('click', () => {
         if (students.length === 0) {
-            showToast('No students to export', 'warning');
+            showToast('No student records to export', 'warning');
             return;
         }
-        const headers = ['Roll No', 'Name', 'Email', 'Department', 'Section', 'Semester', 'CS Track', 'GitHub', 'Phone'];
+        const headers = ['Roll No', 'Name', 'Email', 'Department', 'Section', 'Semester', 'Track', 'GitHub', 'Phone'];
         const csvRows = [headers.map(csvCell).join(',')];
 
         students.forEach(s => {
@@ -284,12 +278,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'cs_students_2nd_year.csv';
+        a.download = 'cse_students.csv';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         window.URL.revokeObjectURL(url);
-        showToast('Exported to CSV successfully');
+        showToast('Exported CSV');
     });
 
     renderTable();
