@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks &amp; SGPA - SmartSMS (2nd Year CS)</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        .marks-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 960px) {
+            .marks-grid { grid-template-columns: 1fr; }
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            gap: 1rem;
+        }
+
+        .result-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .result-item {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-md);
+            padding: 0.9rem;
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .result-value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-top: 0.15rem;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 0.45rem 1.4rem;
+            background: rgba(255, 255, 255, 0.22);
+            border-radius: var(--radius-full);
+            font-size: 1.75rem;
+            font-weight: 700;
+            backdrop-filter: blur(5px);
+            margin-top: 0.35rem;
+        }
+
+        .subject-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .subject-inputs { grid-template-columns: 1fr; }
+        }
+
+        .subject-inputs .form-group {
+            margin-bottom: 0;
+        }
+
+        .transcript-header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .transcript-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                🎓 <div><span>SmartSMS</span><span class="sidebar-subtitle">2nd Year CS Edition</span></div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="dashboard.html" class="sidebar-link">🏠 Dashboard</a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="students.html" class="sidebar-link">👨‍🎓 CS Students</a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="attendance.html" class="sidebar-link">📅 Attendance</a>
+                </li>
+                <li class="sidebar-item active">
+                    <a href="marks.html" class="sidebar-link">📊 Marks &amp; SGPA</a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="settings.html" class="sidebar-link">⚙ Settings</a>
+                </li>
+            </ul>
+            <div class="sidebar-footer" id="sidebarTerm">2nd Year CSE • Sem 3 &amp; 4</div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <nav class="top-navbar">
+                <div class="nav-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+                    <div class="search-bar">
+                        🔍 <input type="text" id="marksSearch" placeholder="Search by name or roll no...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <span class="welcome-msg">Welcome, <strong>CS Admin</strong></span>
+                    <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+                    <a href="index.html" class="btn btn-outline logout-btn">Logout</a>
+                </div>
+            </nav>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="page-header">
+                    <div>
+                        <h2>Marks &amp; SGPA Calculator</h2>
+                        <p class="page-subtitle" id="passingHint">Evaluate 2nd-year CS core subjects with 10-point SGPA &amp; backlog detection</p>
+                    </div>
+                </div>
+
+                <div class="marks-grid">
+                    <!-- Form Card -->
+                    <div class="chart-card">
+                        <h3>Enter CS Subject Marks (0–100)</h3>
+                        <form id="marksForm" style="margin-top: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label" for="studentSelect">Select Student</label>
+                                <select id="studentSelect" class="form-control" required>
+                                    <option value="">-- Choose CS Student --</option>
+                                </select>
+                            </div>
+
+                            <div class="subject-inputs">
+                                <div class="form-group">
+                                    <label class="form-label" id="lblSub1" for="sub1">CS201: Data Structures</label>
+                                    <input type="number" id="sub1" class="form-control subject-mark" min="0" max="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" id="lblSub2" for="sub2">CS202: OOP (Java/C++)</label>
+                                    <input type="number" id="sub2" class="form-control subject-mark" min="0" max="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" id="lblSub3" for="sub3">CS203: Discrete Math</label>
+                                    <input type="number" id="sub3" class="form-control subject-mark" min="0" max="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" id="lblSub4" for="sub4">CS204: Digital Logic &amp; COA</label>
+                                    <input type="number" id="sub4" class="form-control subject-mark" min="0" max="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" id="lblSub5" for="sub5">CS205: Operating Systems</label>
+                                    <input type="number" id="sub5" class="form-control subject-mark" min="0" max="100" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Save Marks</button>
+                        </form>
+                    </div>
+
+                    <!-- Result Card -->
+                    <div class="result-box">
+                        <div class="result-metrics">
+                            <div class="result-item">
+                                <div class="result-label">Total (Out of 500)</div>
+                                <div class="result-value" id="dispTotal">0</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Percentage</div>
+                                <div class="result-value" id="dispPercent">0%</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">SGPA (10-Point)</div>
+                                <div class="result-value" id="dispSgpa">0.00</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-label">Result Status</div>
+                                <div class="result-value" id="dispStatus" style="font-size:1.25rem; margin-top:0.5rem;">-</div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="result-label">Overall Grade</div>
+                            <div class="grade-badge" id="dispGrade">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marks Table -->
+                <div class="chart-card" style="margin-top: 1.75rem;">
+                    <div class="toolbar">
+                        <h3 style="margin:0;">All Students Academic Performance</h3>
+                        <div class="toolbar-group">
+                            <select id="marksFilterSem" class="form-control filter-select" aria-label="Filter by semester">
+                                <option value="">All Semesters</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="marksTable">
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Section / Sem</th>
+                                    <th>Total</th>
+                                    <th>Percentage</th>
+                                    <th>SGPA</th>
+                                    <th>Grade</th>
+                                    <th>Transcript</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Printable Transcript Modal -->
+    <div id="transcriptModal" class="modal-overlay" role="dialog" aria-modal="true">
+        <div class="chart-card modal-card" style="max-width: 640px;">
+            <button class="modal-close no-print" id="closeTranscriptBtn" aria-label="Close transcript">&times;</button>
+            <div id="transcriptBody"></div>
+            <div class="no-print" style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.25rem;">
+                <button class="btn btn-outline" id="closeTranscriptFooterBtn">Close</button>
+                <button class="btn btn-primary" onclick="window.print()">🖨 Print Marksheet</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/marks.js"></script>
+</body>
+</html>

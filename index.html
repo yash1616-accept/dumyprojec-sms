@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSMS (2nd Year CS) - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-page::before,
+        .login-page::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 10s infinite alternate;
+        }
+
+        .login-page::before {
+            top: -100px;
+            left: -100px;
+        }
+
+        .login-page::after {
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(50px) scale(1.1); }
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-logo {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        .login-title {
+            color: white;
+            font-size: 1.45rem;
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+        }
+
+        .login-subtitle {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.88rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .login-form .form-group {
+            text-align: left;
+        }
+
+        .login-form .form-label {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .login-form .form-control {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+
+        .login-form .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .login-form .form-control:focus {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: white;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 1rem;
+            background: white;
+            color: var(--primary-color);
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        .login-btn:hover {
+            background: #f8fafc;
+            color: var(--primary-hover);
+        }
+
+        .demo-hint {
+            margin-top: 1.25rem;
+            padding: 0.65rem 0.9rem;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .demo-fill-btn {
+            background: rgba(255, 255, 255, 0.22);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: var(--radius-md);
+            padding: 0.25rem 0.6rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .demo-fill-btn:hover {
+            background: rgba(255, 255, 255, 0.32);
+        }
+
+        .theme-toggle-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="theme-toggle-container">
+        <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </div>
+
+    <div class="login-page">
+        <div class="login-card glass">
+            <div class="login-logo">🎓</div>
+            <h1 class="login-title">Smart Student Management</h1>
+            <p class="login-subtitle">2nd Year Computer Science Cohort Portal</p>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="admin" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn login-btn">Login to Dashboard</button>
+            </form>
+
+            <div class="demo-hint">
+                <span>Demo: <strong>admin</strong> / <strong>admin</strong></span>
+                <button type="button" id="fillDemoBtn" class="demo-fill-btn">Auto-fill</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.getElementById('fillDemoBtn').addEventListener('click', () => {
+            document.getElementById('username').value = 'admin';
+            document.getElementById('password').value = 'admin';
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+
+            if (user === 'admin' && pass === 'admin') {
+                sessionStorage.setItem('sms_logged_in', 'true');
+                showToast('Login Successful!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 700);
+            } else {
+                showToast('Invalid Username or Password', 'error');
+            }
+        });
+    </script>
+</body>
+</html>
