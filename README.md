@@ -4,6 +4,8 @@ A client-side student management portal built with HTML, CSS, JavaScript, Chart.
 
 ## Modules
 
+- **Landing Page (`index.html`)**: Project overview with a live `localStorage` cohort snapshot, second-year CS curriculum breakdown, and quick entry points to sign in or explore the dashboard.
+- **Sign In (`login.html`)**: Portal authentication (`admin` / `admin`) with quick credential fill.
 - **Overview (`dashboard.html`)**: Cohort KPIs (enrolled count, daily attendance, mean score/SGPA, shortage alerts), specialization track chart, cumulative attendance chart, subject-wise averages, top academic standing, and attendance watchlist.
 - **Students (`students.html`)**: Add, view, edit, and remove student records (`CS24xxx`), filter by section and semester, sort alphabetically, link GitHub handles, and export rosters to CSV.
 - **Attendance (`attendance.html`)**: Date-based roll call with section/semester filtering, bulk present/absent toggles, and cumulative attendance percentage tracking against a configurable threshold (default 75%).

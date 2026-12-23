@@ -24,7 +24,8 @@ This is a browser-based student management portal built for **second-year Comput
 
 ## 4. Demo Flow (Page by Page)
 
-1. **Sign In (`index.html`)**: Enter `admin` / `admin` (or click **Fill credentials**). On first load, 8 sample students, 5 days of attendance, and marks are preloaded automatically.
+1. **Landing Page (`index.html`)**: Introduces the portal with a live cohort snapshot pulled from `localStorage`, the Sem 3 & Sem 4 course list, and links to sign in or open the demo.
+2. **Sign In (`login.html`)**: Enter `admin` / `admin` (or click **Fill credentials**). On first load, 8 sample students, 5 days of attendance, and marks are preloaded automatically.
 2. **Overview (`dashboard.html`)**: Shows cohort totals, today's attendance, mean SGPA, shortage count, three charts, top academic performers, and the attendance watchlist. Typing in the top search bar lets you jump directly to a student.
 3. **Students (`students.html`)**: Add, edit, view, or delete students, filter by section/semester, sort alphabetically, view a student's summary modal, or export the table to CSV.
 4. **Attendance (`attendance.html`)**: Select a date, filter by section/semester, mark present/absent, and save. Cumulative attendance updates immediately alongside each student.

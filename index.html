@@ -3,153 +3,316 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In - CSE Student Portal</title>
+    <title>CSE Academic Portal — Second Year Student Management</title>
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        .login-shell {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 1.5rem;
-            background-color: var(--bg-color);
-            position: relative;
-        }
-
-        .theme-bar {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-        }
-
-        .login-card {
-            width: 100%;
-            max-width: 400px;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            padding: 2rem;
-        }
-
-        .login-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .login-mark {
-            width: 38px;
-            height: 38px;
-            border-radius: var(--radius-md);
-            background-color: var(--primary-color);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.9rem;
-        }
-
-        .login-brand h1 {
-            font-size: 1.15rem;
-            line-height: 1.25;
-        }
-
-        .login-brand p {
-            font-size: 0.8rem;
-        }
-
-        .login-submit {
-            width: 100%;
-            padding: 0.65rem 1rem;
-            margin-top: 0.25rem;
-        }
-
-        .demo-bar {
-            margin-top: 1.25rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            color: var(--text-muted-color);
-        }
-
-        .link-btn {
-            background: none;
-            border: none;
-            color: var(--primary-color);
-            font-size: 0.8rem;
-            font-weight: 500;
-            cursor: pointer;
-            padding: 0;
-        }
-
-        .link-btn:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
 
-    <div class="login-shell">
-        <div class="theme-bar">
-            <button class="theme-toggle" aria-label="Toggle color theme"></button>
-        </div>
+    <header class="landing-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-link">
+                <span class="brand-mark">CS</span>
+                <span>CSE Portal</span>
+            </a>
 
-        <div class="login-card">
-            <div class="login-brand">
-                <div class="login-mark">CS</div>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#modules">Modules</a>
+                <a href="#curriculum">Curriculum</a>
+                <a href="#architecture">Architecture</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" aria-label="Toggle color theme"></button>
+                <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+                <a href="dashboard.html" class="btn btn-primary btn-sm">Open Portal</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
                 <div>
-                    <h1>CSE Academic Portal</h1>
-                    <p>Second Year Student Management</p>
+                    
+                    <h1>Academic records, attendance, and SGPA tracking for second-year CS.</h1>
+                    <p class="hero-lead">
+                        A lightweight cohort workspace built with vanilla web technologies. Manage enrollment rosters, monitor the 75% attendance rule, compute 10-point SGPA with backlog checks, and print semester grade cards directly in the browser.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="login.html" class="btn btn-primary">Sign In to Portal</a>
+                        <a href="dashboard.html" class="btn btn-outline">Launch Live Demo</a>
+                    </div>
+
+                    <div class="hero-meta">
+                        <span><strong>Sem 3 &amp; 4</strong> Core Courses</span>
+                        <span><strong>10-Point</strong> SGPA &amp; Backlogs</span>
+                        <span><strong>Local-First</strong> JSON &amp; CSV Export</span>
+                    </div>
+                </div>
+
+                <!-- Live Cohort Snapshot -->
+                <div class="preview-card" aria-label="Live cohort snapshot">
+                    <div class="preview-topbar">
+                        <span class="preview-dots">
+                            <span class="preview-dot"></span>
+                            <span class="preview-dot"></span>
+                            <span class="preview-dot"></span>
+                        </span>
+                        <span class="mono">Cohort Snapshot · localStorage</span>
+                    </div>
+
+                    <div class="preview-body">
+                        <div class="preview-kpis">
+                            <div class="preview-kpi">
+                                <div class="preview-kpi-label">Enrolled</div>
+                                <div class="preview-kpi-val" id="lpEnrolled">0</div>
+                            </div>
+                            <div class="preview-kpi">
+                                <div class="preview-kpi-label">Mean SGPA</div>
+                                <div class="preview-kpi-val" id="lpSgpa">0.00</div>
+                            </div>
+                            <div class="preview-kpi">
+                                <div class="preview-kpi-label">Shortage Alerts</div>
+                                <div class="preview-kpi-val" id="lpAlerts">0</div>
+                            </div>
+                        </div>
+
+                        <div class="preview-table-wrap">
+                            <table class="preview-table">
+                                <thead>
+                                    <tr>
+                                        <th>Roll No</th>
+                                        <th>Student</th>
+                                        <th>SGPA</th>
+                                        <th>Attendance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lpSampleBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="preview-footer">
+                        <span id="lpThresholdNote">75% minimum attendance rule</span>
+                        <a href="dashboard.html">View full dashboard &rarr;</a>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <form id="loginForm">
-                <div class="form-group">
-                    <label class="form-label" for="username">Username</label>
-                    <input type="text" id="username" class="form-control" placeholder="Enter username" required autocomplete="username">
+        <!-- Core Modules -->
+        <section id="modules" class="section section-muted">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Four focused modules</h2>
+                    <p>Every workflow required to manage a second-year Computer Science batch without external backend dependencies.</p>
                 </div>
-                <div class="form-group">
-                    <label class="form-label" for="password">Password</label>
-                    <input type="password" id="password" class="form-control" placeholder="Enter password" required autocomplete="current-password">
-                </div>
-                <button type="submit" class="btn btn-primary login-submit">Sign In</button>
-            </form>
 
-            <div class="demo-bar">
-                <span>Demo credentials: <code class="mono">admin / admin</code></span>
-                <button type="button" id="fillDemoBtn" class="link-btn">Fill credentials</button>
+                <div class="modules-grid">
+                    <div class="module-card">
+                        <div>
+                            <div class="module-icon">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <h3>Student Directory</h3>
+                            <p>Register students with collision-free <code class="mono">CS24xxx</code> roll numbers, assign sections and specialization tracks, link GitHub profiles, filter or sort rosters, and export CSV files.</p>
+                        </div>
+                        <a href="students.html" class="module-link">Open Students &rarr;</a>
+                    </div>
+
+                    <div class="module-card">
+                        <div>
+                            <div class="module-icon">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <h3>Attendance Register</h3>
+                            <p>Record session attendance by date with section and semester filters. Preserves hidden rows while searching and highlights students falling below the 75% eligibility threshold.</p>
+                        </div>
+                        <a href="attendance.html" class="module-link">Open Attendance &rarr;</a>
+                    </div>
+
+                    <div class="module-card">
+                        <div>
+                            <div class="module-icon">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            </div>
+                            <h3>Grades, SGPA &amp; Marksheets</h3>
+                            <p>Course labels adapt automatically for Semester 3 and Semester 4. Computes total marks, 10-point SGPA, per-subject backlogs, and print-ready semester grade cards.</p>
+                        </div>
+                        <a href="marks.html" class="module-link">Open Grades &amp; SGPA &rarr;</a>
+                    </div>
+
+                    <div class="module-card">
+                        <div>
+                            <div class="module-icon">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            </div>
+                            <h3>Policy &amp; JSON Backups</h3>
+                            <p>Customize department name, attendance percentage rules, and passing thresholds. Export or import complete JSON snapshots and reset sample cohort data anytime.</p>
+                        </div>
+                        <a href="settings.html" class="module-link">Open Settings &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Second-Year Curriculum -->
+        <section id="curriculum" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Second-year CS curriculum</h2>
+                    <p>Core courses configured for Semester 3 and Semester 4 grading and transcript generation.</p>
+                </div>
+
+                <div class="curriculum-grid">
+                    <div class="curriculum-card">
+                        <div class="curriculum-head">
+                            <h3>Semester 3 (Odd)</h3>
+                            <span class="badge badge-neutral">5 Core Courses</span>
+                        </div>
+                        <table class="curriculum-table" id="lpSem3Table"></table>
+                    </div>
+
+                    <div class="curriculum-card">
+                        <div class="curriculum-head">
+                            <h3>Semester 4 (Even)</h3>
+                            <span class="badge badge-neutral">5 Core Courses</span>
+                        </div>
+                        <table class="curriculum-table" id="lpSem4Table"></table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Highlights -->
+        <section id="architecture" class="section section-muted">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Built on clean web fundamentals</h2>
+                    <p>Designed to be readable, inspectable, and easy to extend for second-year coursework or lab evaluations.</p>
+                </div>
+
+                <div class="arch-grid">
+                    <div class="arch-card">
+                        <h3>O(1) Record Lookups</h3>
+                        <p>Attendance and grades are indexed by session date and roll number inside <code class="mono">localStorage</code> maps, avoiding linear scans during updates.</p>
+                    </div>
+                    <div class="arch-card">
+                        <h3>Filter-Safe State</h3>
+                        <p>Student CRUD actions bind to unique roll numbers via event delegation, and attendance edits preserve hidden rows when search filters are active.</p>
+                    </div>
+                    <div class="arch-card">
+                        <h3>Zero Build Step</h3>
+                        <p>Pure HTML5, CSS custom properties (light and dark themes), ES6+ JavaScript, and Chart.js—runs directly from a static server or file system.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="cta-band">
+            <div class="container cta-box">
+                <div>
+                    <h2>Explore the cohort workspace</h2>
+                    <p>Sign in with demo credentials (<code class="mono">admin / admin</code>) or jump directly into the overview dashboard.</p>
+                </div>
+                <div class="toolbar-group">
+                    <a href="login.html" class="btn btn-outline">Sign In</a>
+                    <a href="dashboard.html" class="btn btn-primary">Open Dashboard</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <div class="container footer-inner">
+            <span>CSE Academic Portal · Second Year Computer Science</span>
+            <div class="footer-links">
+                <a href="login.html">Sign In</a>
+                <a href="dashboard.html">Overview</a>
+                <a href="students.html">Students</a>
+                <a href="attendance.html">Attendance</a>
+                <a href="marks.html">Grades</a>
+                <a href="settings.html">Settings</a>
             </div>
         </div>
-    </div>
+    </footer>
 
     <script src="js/app.js"></script>
     <script>
-        document.getElementById('fillDemoBtn').addEventListener('click', () => {
-            document.getElementById('username').value = 'admin';
-            document.getElementById('password').value = 'admin';
-        });
+        document.addEventListener('DOMContentLoaded', () => {
+            const students = Store.getStudents();
+            const attendance = Store.getAttendance();
+            const marks = Store.getMarks();
+            const settings = Store.getSettings();
 
-        document.getElementById('loginForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const user = document.getElementById('username').value.trim();
-            const pass = document.getElementById('password').value;
+            document.getElementById('lpEnrolled').textContent = students.length;
+            document.getElementById('lpThresholdNote').textContent =
+                `${settings.attendanceThreshold}% minimum attendance rule`;
 
-            if (user === 'admin' && pass === 'admin') {
-                sessionStorage.setItem('sms_logged_in', 'true');
-                showToast('Signed in', 'success');
-                setTimeout(() => {
-                    window.location.href = 'dashboard.html';
-                }, 450);
-            } else {
-                showToast('Invalid username or password', 'error');
-            }
+            let sgpaSum = 0;
+            let gradedCount = 0;
+            let alertsCount = 0;
+
+            students.forEach(s => {
+                const m = marks[s.id];
+                if (m) {
+                    const calc = m.sgpa !== undefined ? m : calculateGradeAndSgpa(m, settings.passingMarks);
+                    sgpaSum += calc.sgpa;
+                    gradedCount++;
+                }
+                const att = getStudentAttendanceStats(s.id, attendance);
+                if (att.percent !== null && att.percent < settings.attendanceThreshold) {
+                    alertsCount++;
+                }
+            });
+
+            document.getElementById('lpSgpa').textContent = gradedCount
+                ? (sgpaSum / gradedCount).toFixed(2)
+                : '0.00';
+            document.getElementById('lpAlerts').textContent = alertsCount;
+
+            const sampleBody = document.getElementById('lpSampleBody');
+            const previewStudents = students.slice(0, 4);
+            sampleBody.innerHTML = previewStudents.length
+                ? previewStudents.map(s => {
+                    const m = marks[s.id];
+                    const sgpa = m
+                        ? (m.sgpa !== undefined ? m.sgpa : calculateGradeAndSgpa(m, settings.passingMarks).sgpa).toFixed(2)
+                        : '—';
+                    const att = getStudentAttendanceStats(s.id, attendance);
+                    const attBadge = att.percent === null
+                        ? '<span class="badge badge-neutral">—</span>'
+                        : att.percent < settings.attendanceThreshold
+                            ? `<span class="badge badge-danger tabular">${att.percent}%</span>`
+                            : `<span class="badge badge-success tabular">${att.percent}%</span>`;
+
+                    return `
+                        <tr>
+                            <td class="mono"><strong>${escapeHtml(s.id)}</strong></td>
+                            <td>${escapeHtml(s.name)}</td>
+                            <td class="tabular">${sgpa}</td>
+                            <td>${attBadge}</td>
+                        </tr>
+                    `;
+                }).join('')
+                : `<tr><td colspan="4" style="text-align:center;">No student records</td></tr>`;
+
+            const renderCurriculumTable = (tableId, sem) => {
+                const table = document.getElementById(tableId);
+                table.innerHTML = getSubjectsForSemester(sem).map(subj => `
+                    <tr>
+                        <td class="mono curriculum-code">${escapeHtml(subj.code)}</td>
+                        <td>${escapeHtml(subj.name)}</td>
+                    </tr>
+                `).join('');
+            };
+
+            renderCurriculumTable('lpSem3Table', '3');
+            renderCurriculumTable('lpSem4Table', '4');
         });
     </script>
 </body>
